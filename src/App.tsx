@@ -6,12 +6,12 @@ import {
   Compass,
   DatabaseBackup,
   Flame,
-  Lock,
   Shield,
   Sparkles,
 } from 'lucide-react';
 import { DailyRepsProvider, useDailyReps } from './context/DailyRepsContext';
 import { isFridayToday } from './utils/storage';
+import { GRC_BOOTCAMP_MODULES } from './data/grcData';
 import { GrcPill } from './modules/GrcPill';
 import { WritingPill } from './modules/WritingPill';
 import { FrenchPill } from './modules/FrenchPill';
@@ -19,7 +19,7 @@ import { ReadingPill } from './modules/ReadingPill';
 import { AccountingPill } from './modules/AccountingPill';
 import { VaultPill } from './modules/VaultPill';
 import { FashionPill } from './modules/FashionPill';
-import { GateOneBanner } from './components/GateOneBanner';
+import { GrcStatusPill } from './components/GrcStatusPill';
 import { BackupModal } from './components/BackupModal';
 import { MarginNotesDrawer } from './components/MarginNotesDrawer';
 import { FridaySynthesisModal } from './components/FridaySynthesisModal';
@@ -51,9 +51,11 @@ const StudyDeskShell: React.FC = () => {
     sendExcerptToRoute188,
     colorsStore,
     archiveStore,
-    isGrcGateOpenToday,
-    isGrcOverriddenToday,
-    triggerEmergencyGrcOverride,
+    progress,
+    isGrcPassedToday,
+    grcTodayScorePct,
+    grcLastPassedISO,
+    deferGrcAsCarryOver,
     todaysReps,
     todaysCompletedPills,
     coreTrioCompletedToday,
@@ -63,6 +65,14 @@ const StudyDeskShell: React.FC = () => {
     markFridaySynthesisPassed,
     reloadAllFromStorage,
   } = useDailyReps();
+
+  const activeGrcSessionTitle = useMemo(() => {
+    for (const mod of GRC_BOOTCAMP_MODULES) {
+      const sess = mod.sessions.find((s) => s.id === progress.activeGrcSessionId);
+      if (sess) return sess.title;
+    }
+    return GRC_BOOTCAMP_MODULES[0].sessions[0].title;
+  }, [progress.activeGrcSessionId]);
 
   const [activePill, setActivePill] = useState<PillId>('grc');
   const [backupOpen, setBackupOpen] = useState(false);
@@ -220,7 +230,6 @@ const StudyDeskShell: React.FC = () => {
             {PILL_CONFIG.map((pill, idx) => {
               const selected = activePill === pill.id;
               const completedToday = todaysCompletedPills.has(pill.id);
-              const softLocked = pill.id !== 'grc' && !isGrcGateOpenToday;
               const hasCarryOver =
                 Boolean(dailyState.carryOverPills[pill.id]) ||
                 (pill.id === 'reading' && isStoryLocked);
@@ -249,13 +258,6 @@ const StudyDeskShell: React.FC = () => {
                     <CheckCircle2
                       aria-label="Completed today"
                       className="h-3.5 w-3.5 text-[var(--ink-success)]"
-                    />
-                  )}
-
-                  {softLocked && !completedToday && (
-                    <Lock
-                      aria-label="Soft-locked behind Gate 1 GRC"
-                      className="h-3 w-3 text-[var(--text-muted)]"
                     />
                   )}
 
@@ -298,24 +300,23 @@ const StudyDeskShell: React.FC = () => {
           </div>
         )}
 
-        {/* Gate 1 Soft-Lock Enforcement on Pills 2–7 */}
+        {/* Optional GRC status chip on pills 02–07 (informational only — never blocks) */}
         {activePill !== 'grc' && (
-          <GateOneBanner
-            isGrcGateOpenToday={isGrcGateOpenToday}
-            isGrcOverriddenToday={isGrcOverriddenToday}
+          <GrcStatusPill
+            isGrcPassedToday={isGrcPassedToday}
+            grcTodayScorePct={grcTodayScorePct}
+            grcLastPassedISO={grcLastPassedISO}
+            carryOverLabel={dailyState.carryOverPills.grc}
+            activeSessionTitle={activeGrcSessionTitle}
             onGoToGrc={() => selectPill('grc')}
-            onEmergencyOverride={triggerEmergencyGrcOverride}
+            onDeferAsCarryOver={deferGrcAsCarryOver}
           />
         )}
 
         <div
           role="tabpanel"
           aria-labelledby={`tab-${activePill}`}
-          className={
-            activePill !== 'grc' && !isGrcGateOpenToday
-              ? 'pointer-events-none select-none opacity-45 blur-[0.6px] transition'
-              : 'transition'
-          }
+          className="transition"
         >
           {activePill === 'grc' && <GrcPill />}
           {activePill === 'writing' && <WritingPill />}

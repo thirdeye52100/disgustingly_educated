@@ -236,6 +236,7 @@ export const GrcPill: React.FC = () => {
   const [showIsc2Archive, setShowIsc2Archive] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [reviewSessId, setReviewSessId] = useState<string | null>(null);
 
   const flatSessions = useMemo(() => {
     return GRC_BOOTCAMP_MODULES.flatMap((mod) =>
@@ -243,24 +244,40 @@ export const GrcPill: React.FC = () => {
     );
   }, []);
 
-  const currentPair = useMemo(() => {
-    return (
-      flatSessions.find((p) => p.sess.id === progress.activeGrcSessionId) || flatSessions[0]
-    );
-  }, [flatSessions, progress.activeGrcSessionId]);
-
-  const { mod: activeMod, sess: activeSess } = currentPair;
-
+  // Strict in-pill sequencing: session N+1 is unlocked only once session N is completed.
+  // (This is the only GRC lock left — it never affects pills 02–07.)
   const isSessionUnlocked = (sessId: string) => {
     const idx = flatSessions.findIndex((p) => p.sess.id === sessId);
-    if (idx <= 0) return true;
+    if (idx < 0) return false;
+    if (idx === 0) return true;
     const prevSessId = flatSessions[idx - 1].sess.id;
     return (
       progress.completedGrcSessionIds.includes(sessId) ||
-      progress.completedGrcSessionIds.includes(prevSessId) ||
-      sessId === progress.activeGrcSessionId
+      progress.completedGrcSessionIds.includes(prevSessId)
     );
   };
+
+  /** First session not yet completed whose predecessor is complete (the sequential frontier). */
+  const frontierPair = useMemo(() => {
+    return (
+      flatSessions.find((p) => !progress.completedGrcSessionIds.includes(p.sess.id)) ||
+      flatSessions[flatSessions.length - 1]
+    );
+  }, [flatSessions, progress.completedGrcSessionIds]);
+
+  const currentPair = useMemo(() => {
+    // After a pass, keep the just-graded session on screen (it is completed, so unlocked)
+    // until the learner explicitly continues — otherwise the next quiz would render pre-graded.
+    const pinned = reviewSessId ? flatSessions.find((p) => p.sess.id === reviewSessId) : undefined;
+    if (pinned) return pinned;
+    const requested = flatSessions.find((p) => p.sess.id === progress.activeGrcSessionId);
+    // Never render a session that is still sequentially locked; fall back to the frontier.
+    if (requested && isSessionUnlocked(requested.sess.id)) return requested;
+    return frontierPair;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [flatSessions, reviewSessId, progress.activeGrcSessionId, progress.completedGrcSessionIds, frontierPair]);
+
+  const { mod: activeMod, sess: activeSess } = currentPair;
 
   const sessionAnnotations = useMemo(
     () => annotations.filter((a) => a.pillId === 'grc' && a.sourceId === activeSess.id),
@@ -281,6 +298,7 @@ export const GrcPill: React.FC = () => {
   }, [activeSess.quiz, answers]);
 
   const handleSelectSession = (modId: string, sessId: string) => {
+    if (!isSessionUnlocked(sessId)) return;
     setProgress((prev) => ({
       ...prev,
       activeGrcModuleId: modId,
@@ -288,22 +306,29 @@ export const GrcPill: React.FC = () => {
     }));
     setAnswers({});
     setSubmitted(false);
+    setReviewSessId(null);
   };
 
   const handleGradeQuiz = () => {
     setSubmitted(true);
+    // Only a >= 80% pass completes the session, logs the rep (streak + Friday Synthesis pool),
+    // clears any GRC carry-over, and unlocks the next session.
     if (scoreInfo.pct >= 80) {
-      const currIdx = flatSessions.findIndex((p) => p.sess.id === activeSess.id);
-      const nextPair = flatSessions[currIdx + 1];
-
-      setProgress((prev) => ({
-        ...prev,
-        completedGrcSessionIds: prev.completedGrcSessionIds.includes(activeSess.id)
+      setReviewSessId(activeSess.id);
+      setProgress((prev) => {
+        const completed = prev.completedGrcSessionIds.includes(activeSess.id)
           ? prev.completedGrcSessionIds
-          : [...prev.completedGrcSessionIds, activeSess.id],
-        activeGrcModuleId: nextPair ? nextPair.mod.id : prev.activeGrcModuleId,
-        activeGrcSessionId: nextPair ? nextPair.sess.id : prev.activeGrcSessionId,
-      }));
+          : [...prev.completedGrcSessionIds, activeSess.id];
+        const nextPair =
+          flatSessions.find((p) => !completed.includes(p.sess.id)) ||
+          flatSessions[flatSessions.length - 1];
+        return {
+          ...prev,
+          completedGrcSessionIds: completed,
+          activeGrcModuleId: nextPair.mod.id,
+          activeGrcSessionId: nextPair.sess.id,
+        };
+      });
 
       recordCompletedRep({
         pillId: 'grc',
@@ -318,6 +343,7 @@ export const GrcPill: React.FC = () => {
   const advanceToCurrentUnlocked = () => {
     setAnswers({});
     setSubmitted(false);
+    setReviewSessId(null);
   };
 
   return (
@@ -327,7 +353,7 @@ export const GrcPill: React.FC = () => {
         <div className="desk-sheet rounded-xl p-4">
           <div className="flex items-center justify-between">
             <span className="font-mono-code text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-burgundy)]">
-              Gate 1 · Core Trio
+              Pill 01 · Core Trio
             </span>
             <span className="font-mono-code text-xs font-semibold text-[var(--text-muted)]">
               {progress.completedGrcSessionIds.length}/{flatSessions.length} Passed
@@ -411,7 +437,7 @@ export const GrcPill: React.FC = () => {
                 {todaysCompletedPills.has('grc') && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-success)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-success)]">
                     <ShieldCheck className="h-3.5 w-3.5" />
-                    Gate 1 Unlocked Today
+                    GRC Passed Today (≥ 80%)
                   </span>
                 )}
               </div>
@@ -510,15 +536,15 @@ export const GrcPill: React.FC = () => {
           </div>
         </section>
 
-        {/* Mandatory >= 80% Comprehension Check Gate */}
+        {/* >= 80% Comprehension Check (completes session & unlocks the next one) */}
         <section className="desk-sheet rounded-xl p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
             <div>
               <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
-                Gate 1 Retention Check ({activeSess.quiz.length} Questions)
+                GRC Retention Check ({activeSess.quiz.length} Questions)
               </h3>
               <p className="text-xs text-[var(--text-muted)]">
-                Score ≥ 80% to complete today’s mandatory GRC floor, unlock the full study desk, and advance your bootcamp checkpoint.
+                Score ≥ 80% to log today’s GRC rep (counts toward your streak, Core Trio shield, and Friday Synthesis), clear any GRC carry-over, and unlock the next bootcamp session. Other pills are never locked behind GRC.
               </p>
             </div>
             <span className="font-mono-code rounded-md bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-burgundy)]">
@@ -586,7 +612,7 @@ export const GrcPill: React.FC = () => {
                 <span>
                   Result: {scoreInfo.correct}/{scoreInfo.total} ({scoreInfo.pct}%) —{' '}
                   {scoreInfo.pct >= 80
-                    ? 'Passed! Gate 1 Unlocked & Rep Logged.'
+                    ? 'Passed! Rep logged & next session unlocked.'
                     : 'Below 80% threshold. Review rationales or ask the In-Pill Tutor and retry.'}
                 </span>
               </div>
@@ -603,7 +629,7 @@ export const GrcPill: React.FC = () => {
                   onClick={advanceToCurrentUnlocked}
                   className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-burgundy)]"
                 >
-                  Reset Form for Next Session
+                  Continue to Next Session →
                 </button>
               )}
               <button

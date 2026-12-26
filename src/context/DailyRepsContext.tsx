@@ -148,9 +148,15 @@ interface DailyRepsContextValue {
   archiveStore: ArchiveStoreState;
   customStoryParagraphs: Record<string, string[]>;
 
-  // Computed Gating & Streak metrics
-  isGrcGateOpenToday: boolean;
-  isGrcOverriddenToday: boolean;
+  // Computed GRC status & streak metrics (GRC no longer gates pills 02–07)
+  /** True once today's GRC retention check has been passed at >= 80%. */
+  isGrcPassedToday: boolean;
+  /** Best GRC score (%) logged today, if any. */
+  grcTodayScorePct: number | null;
+  /** Most recent date (ISO) a GRC session was passed, if ever. */
+  grcLastPassedISO: string | null;
+  /** True if GRC was explicitly deferred as a carry-over today. */
+  isGrcDeferredToday: boolean;
   todaysReps: CompletedRepRecord[];
   todaysCompletedPills: Set<PillId>;
   coreTrioCompletedToday: boolean;
@@ -167,7 +173,8 @@ interface DailyRepsContextValue {
     scorePct?: number;
     quizPoolQuestions?: QuizQuestion[];
   }) => void;
-  triggerEmergencyGrcOverride: (reason: string) => void;
+  /** Explicitly pin today's GRC session as a CARRY-OVER (logged with a reason). Does not unlock anything. */
+  deferGrcAsCarryOver: (reason: string) => void;
   pinCarryOver: (pillId: PillId, label: string) => void;
   clearCarryOver: (pillId: PillId) => void;
   setProgress: React.Dispatch<React.SetStateAction<ProgressState>>;
@@ -267,9 +274,21 @@ export const DailyRepsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     return s;
   }, [todaysReps]);
 
+  // GRC status (informational only — pills 02–07 are always open).
+  // A GRC rep is only ever recorded on a >= 80% pass, so these remain honest signals
+  // for the streak meter, Core Trio shield, and Friday Synthesis pool.
   const isGrcPassedToday = dailyState.grcGatePassedDates.includes(todayISO) || todaysCompletedPills.has('grc');
-  const isGrcOverriddenToday = dailyState.carryOverOverrides.some((o) => o.dateISO === todayISO);
-  const isGrcGateOpenToday = isGrcPassedToday || isGrcOverriddenToday;
+  const grcTodayScorePct = useMemo(() => {
+    const scores = todaysReps
+      .filter((r) => r.pillId === 'grc' && typeof r.scorePct === 'number')
+      .map((r) => r.scorePct as number);
+    return scores.length ? Math.max(...scores) : null;
+  }, [todaysReps]);
+  const grcLastPassedISO = useMemo(() => {
+    const dates = [...dailyState.grcGatePassedDates].sort();
+    return dates.length ? dates[dates.length - 1] : null;
+  }, [dailyState.grcGatePassedDates]);
+  const isGrcDeferredToday = dailyState.carryOverOverrides.some((o) => o.dateISO === todayISO);
 
   const coreTrioCompletedToday =
     todaysCompletedPills.has('grc') &&
@@ -368,21 +387,22 @@ export const DailyRepsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     [todayISO]
   );
 
-  const triggerEmergencyGrcOverride = useCallback(
+  const deferGrcAsCarryOver = useCallback(
     (reason: string) => {
       setDailyState((prev) => ({
         ...prev,
+        // Stored in the existing `carryOverOverrides` log so older backups stay compatible.
         carryOverOverrides: [
           ...prev.carryOverOverrides,
           {
             dateISO: todayISO,
-            reason: reason.trim() || 'Emergency Carry-Over Override invoked',
+            reason: reason.trim() || 'GRC session deferred as carry-over',
             timestamp: new Date().toISOString(),
           },
         ],
         carryOverPills: {
           ...prev.carryOverPills,
-          grc: 'CARRY-OVER: Gate 1 GRC Session Deferred',
+          grc: 'CARRY-OVER: GRC session deferred',
         },
       }));
     },
@@ -560,8 +580,10 @@ export const DailyRepsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     fashionPortfolio,
     archiveStore,
     customStoryParagraphs,
-    isGrcGateOpenToday,
-    isGrcOverriddenToday,
+    isGrcPassedToday,
+    grcTodayScorePct,
+    grcLastPassedISO,
+    isGrcDeferredToday,
     todaysReps,
     todaysCompletedPills,
     coreTrioCompletedToday,
@@ -570,7 +592,7 @@ export const DailyRepsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     weekCompletedReps,
     isFridaySynthesisPassedThisWeek,
     recordCompletedRep,
-    triggerEmergencyGrcOverride,
+    deferGrcAsCarryOver,
     pinCarryOver,
     clearCarryOver,
     setProgress,
