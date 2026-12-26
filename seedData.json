@@ -1,0 +1,174 @@
+{
+  "appConfig": {
+    "version": "1.0.0",
+    "storagePrefix": "daily_reps_v1_",
+    "coreTrio": ["grc", "writing", "french"],
+    "streakThreshold": 5,
+    "fsuMfaGateEnabled": false
+  },
+  "grcCurriculum": {
+    "activeTrack": "ISC2 CC -> Security+ / CISA / CRISC",
+    "completedSessionsArchive": [
+      "ISC2 CC Domain 1: Security Principles (Sessions 1-4)",
+      "ISC2 CC Domain 2: BC/DR & Incident Response (Sessions 1-3)",
+      "ISC2 CC Domain 3: Access Controls (Sessions 1-3)",
+      "ISC2 CC Domain 4: Network Security (Sessions 1-3)",
+      "ISC2 CC Domain 5: Security Operations (Sessions 1-2)"
+    ],
+    "bootcampModules": [
+      { "id": "grc-m1", "title": "Module 1: Security Foundations & Vocabulary", "status": "available" },
+      { "id": "grc-m2", "title": "Module 2: CIA Triad, Threats, Vulnerabilities & Attack Surfaces", "status": "locked" },
+      { "id": "grc-m3", "title": "Module 3: Risk Management Fundamentals", "status": "locked" },
+      { "id": "grc-m4", "title": "Module 4: Governance Frameworks (NIST, ISO, COBIT)", "status": "locked" },
+      { "id": "grc-m5", "title": "Module 5: Compliance Deep Dive (PCI-DSS, SOX, HIPAA, GDPR)", "status": "locked" },
+      { "id": "grc-m6", "title": "Module 6: IT Audit Methodology", "status": "locked" },
+      {
+        "id": "grc-m7",
+        "title": "Module 7: Policy & Security Control Development",
+        "status": "locked",
+        "sessions": [
+          "Session 1: The policy hierarchy",
+          "Session 2: Control categories (administrative, technical, physical)",
+          "Session 3: Control types (preventive, detective, corrective)",
+          "Session 4: Policy lifecycle (ownership, approval, review, exceptions)",
+          "Session 5: Writing a policy (structure, scope, roles, enforcement)",
+          "Session 6: Mapping controls (NIST 800-53, ISO 27001 Annex A, CIS)",
+          "Session 7: Control testing (walkthrough to sample to conclusion)",
+          "Session 8: Module 7 comprehensive review"
+        ]
+      }
+    ]
+  },
+  "accountingRefresher": {
+    "modules": [
+      {
+        "id": "acct-m1",
+        "title": "Module 1: Double-Entry Mechanics, Debits/Credits & Normal Balances",
+        "sampleDrill": {
+          "prompt": "A client prepays $6,000 on Dec 1 for a 3-month advisory retainer. What is the adjusting entry on Dec 31?",
+          "options": [
+            "Debit Unearned Revenue $2,000; Credit Service Revenue $2,000",
+            "Debit Cash $2,000; Credit Unearned Revenue $2,000",
+            "Debit Service Revenue $2,000; Credit Accounts Receivable $2,000"
+          ],
+          "answerIndex": 0,
+          "tutorExplanation": "One month ($6,000 / 3 = $2,000) has been earned by Dec 31, reducing the liability (Unearned Revenue) with a debit and recognizing revenue with a credit."
+        }
+      },
+      {
+        "id": "acct-m2",
+        "title": "Module 2: Accruals, Deferrals & Working Capital Ratios",
+        "status": "locked"
+      },
+      {
+        "id": "acct-m3",
+        "title": "Module 3: Internal Controls, Reconciliations & Audit Trails (SOX Bridge)",
+        "status": "locked"
+      },
+      {
+        "id": "acct-m4",
+        "title": "Module 4: Entity Taxation, Self-Employment Tax & Quarterly Estimates",
+        "status": "locked"
+      }
+    ]
+  },
+  "readingPill": {
+    "mode": "alternating",
+    "currentMode": "short_story",
+    "bookShelf": [
+      { "title": "Sula", "author": "Toni Morrison", "status": "queued" },
+      { "title": "Going to Meet the Man", "author": "James Baldwin", "status": "queued" },
+      { "title": "Native Guard", "author": "Natasha Trethewey", "status": "queued" },
+      { "title": "Notes of a Native Son", "author": "James Baldwin", "status": "queued" },
+      { "title": "Salvage the Bones", "author": "Jesmyn Ward", "status": "queued" },
+      { "title": "Reading Like a Writer", "author": "Francine Prose", "status": "queued" }
+    ],
+    "shortStoryQueue": [
+      { "id": "ss-01", "title": "The Story of an Hour", "author": "Kate Chopin", "publicDomain": true, "status": "active" },
+      { "id": "ss-02", "title": "The Wife of His Youth", "author": "Charles W. Chesnutt", "publicDomain": true, "status": "queued" },
+      { "id": "ss-03", "title": "The Bet", "author": "Anton Chekhov", "publicDomain": true, "status": "queued" },
+      { "id": "ss-04", "title": "The Masque of the Red Death", "author": "Edgar Allan Poe", "publicDomain": true, "status": "queued" },
+      { "id": "ss-05", "title": "The Monkey's Paw", "author": "W. W. Jacobs", "publicDomain": true, "status": "queued" },
+      { "id": "ss-06", "title": "The Ingrate", "author": "Paul Laurence Dunbar", "publicDomain": true, "status": "queued" },
+      { "id": "ss-07", "title": "The Necklace", "author": "Guy de Maupassant", "publicDomain": true, "status": "queued" },
+      { "id": "ss-08", "title": "God Sees the Truth, but Waits", "author": "Leo Tolstoy", "publicDomain": true, "status": "queued" },
+      { "id": "ss-09", "title": "An Occurrence at Owl Creek Bridge", "author": "Ambrose Bierce", "publicDomain": true, "status": "queued" },
+      { "id": "ss-10", "title": "The Yellow Wallpaper", "author": "Charlotte Perkins Gilman", "publicDomain": true, "status": "queued" },
+      { "id": "ss-11", "title": "Of the Coming of John", "author": "W. E. B. Du Bois", "publicDomain": true, "status": "queued" },
+      { "id": "ss-12", "title": "Young Goodman Brown", "author": "Nathaniel Hawthorne", "publicDomain": true, "status": "queued" },
+      { "id": "ss-13", "title": "Sweat", "author": "Zora Neale Hurston", "publicDomain": true, "status": "queued" }
+    ]
+  },
+  "colorVault": {
+    "savedPalette": [
+      { "name": "Teal", "hex": "#008080", "spanish": "verde azulado", "french": "bleu sarcelle", "japanese": "tīru", "added": "Oct 27" },
+      { "name": "Indigo", "hex": "#4B0082", "spanish": "índigo", "french": "indigo", "japanese": "ai-iro", "added": "Oct 29" },
+      { "name": "Ochre", "hex": "#CC7722", "spanish": "ocre", "french": "ocre", "japanese": "ōdo-iro", "added": "Oct 30" },
+      { "name": "Coral", "hex": "#FF7F50", "spanish": "coral", "french": "corail", "japanese": "sango-iro", "added": "Oct 31" },
+      { "name": "Turquoise", "hex": "#40E0D0", "spanish": "turquesa", "french": "turquoise", "japanese": "tākoizu", "added": "Nov 1" },
+      { "name": "Cerulean", "hex": "#007BA7", "spanish": "cerúleo", "french": "bleu céruléen", "japanese": "seruriān burū", "added": "Nov 2" },
+      { "name": "Burgundy", "hex": "#800020", "spanish": "borgoña", "french": "bordeaux", "japanese": "bāgandī", "added": "Nov 3" },
+      { "name": "Mauve", "hex": "#E0B0FF", "spanish": "malva", "french": "mauve", "japanese": "mōbu", "added": "Nov 4" },
+      { "name": "Crimson", "hex": "#DC143C", "spanish": "carmesí", "french": "cramoisi", "japanese": "shinku", "added": "Nov 5" },
+      { "name": "Emerald", "hex": "#50C878", "spanish": "esmeralda", "french": "émeraude", "japanese": "emerarudo gurīn", "added": "Nov 6" },
+      { "name": "Navy", "hex": "#000080", "spanish": "azul marino", "french": "bleu marine", "japanese": "kon-iro", "added": "Nov 7" },
+      { "name": "Olive", "hex": "#808000", "spanish": "verde oliva", "french": "vert olive", "japanese": "orību-iro", "added": "Nov 8" },
+      { "name": "Amber", "hex": "#FFBF00", "spanish": "ámbar", "french": "ambre", "japanese": "kohaku-iro", "added": "Nov 9" },
+      { "name": "Sienna", "hex": "#A0522D", "spanish": "siena", "french": "terre de Sienne", "japanese": "shiena", "added": "Nov 10" },
+      { "name": "Taupe", "hex": "#483C32", "spanish": "topo", "french": "taupe", "japanese": "tōpu", "added": "Nov 11" },
+      { "name": "Ivory", "hex": "#FFFFF0", "spanish": "marfil", "french": "ivoire", "japanese": "zōge-iro", "added": "Nov 12" },
+      { "name": "Lilac", "hex": "#C8A2C8", "spanish": "lila", "french": "lilas", "japanese": "rairakku", "added": "Nov 13" },
+      { "name": "Cobalt Blue", "hex": "#0047AB", "spanish": "azul cobalto", "french": "bleu de cobalt", "japanese": "kobaruto burū", "added": "Nov 14" },
+      { "name": "Salmon", "hex": "#FA8072", "spanish": "salmón", "french": "saumon", "japanese": "sāmon pinku", "added": "Nov 15" },
+      { "name": "Khaki", "hex": "#C3B091", "spanish": "caqui", "french": "kaki", "japanese": "kāki", "added": "Nov 16" },
+      { "name": "Celadon", "hex": "#ACE1AF", "spanish": "celadón", "french": "céladon", "japanese": "seiji-iro", "added": "Nov 17" },
+      { "name": "Mahogany", "hex": "#C04000", "spanish": "caoba", "french": "acajou", "japanese": "mahoganī", "added": "Nov 18" },
+      { "name": "Charcoal", "hex": "#36454F", "spanish": "gris carbón", "french": "gris anthracite", "japanese": "chākōru gurē", "added": "Nov 19" },
+      { "name": "Sapphire", "hex": "#0F52BA", "spanish": "zafiro", "french": "saphir", "japanese": "safaia burū", "added": "Nov 20" },
+      { "name": "Lavender", "hex": "#B57EDC", "spanish": "lavanda", "french": "lavande", "japanese": "rabendā", "added": "Nov 23" },
+      { "name": "Plum", "hex": "#8E4585", "spanish": "ciruela", "french": "prune", "japanese": "puramu", "added": "Nov 24" },
+      { "name": "Fuchsia", "hex": "#FF00FF", "spanish": "fucsia", "french": "fuchsia", "japanese": "fukushia", "added": "Nov 27" },
+      { "name": "Vermilion", "hex": "#E34234", "spanish": "bermellón", "french": "vermillon", "japanese": "shu-iro", "added": "Nov 29" },
+      { "name": "Verdigris", "hex": "#43B3AE", "spanish": "cardenillo", "french": "vert-de-gris", "japanese": "rokushō-iro", "added": "Nov 30" },
+      { "name": "Ultramarine blue", "hex": "#4166F5", "spanish": "azul ultramar", "french": "bleu outremer", "japanese": "gunjō-iro", "added": "Dec 1" },
+      { "name": "Chartreuse", "hex": "#7FFF00", "spanish": "verde chartreuse", "french": "chartreuse", "japanese": "shatorūzu gurin", "added": "Dec 2" },
+      { "name": "Sepia", "hex": "#704214", "spanish": "sepia", "french": "sépia", "japanese": "sepia-iro", "added": "Dec 3" },
+      { "name": "Gamboge", "hex": "#E49B0F", "spanish": "gutagamba", "french": "gomme-gutte", "japanese": "tōō", "added": "Dec 4" },
+      { "name": "Viridian", "hex": "#40826D", "spanish": "verde viridián", "french": "vert Guignet", "japanese": "birijian", "added": "Dec 8" },
+      { "name": "Aubergine", "hex": "#614051", "spanish": "berenjena", "french": "aubergine", "japanese": "nasukon", "added": "Dec 9" },
+      { "name": "Moss green", "hex": "#8A9A5B", "spanish": "verde musgo", "french": "vert mousse", "japanese": "koke-iro", "added": "Dec 10" },
+      { "name": "Apricot", "hex": "#FBCEB1", "spanish": "albaricoque (chabacano)", "french": "abricot", "japanese": "anzu-iro", "added": "Dec 11" },
+      { "name": "Mustard", "hex": "#FFDB58", "spanish": "mostaza", "french": "moutarde", "japanese": "karashi-iro", "added": "Dec 14" },
+      { "name": "Ash grey", "hex": "#B2BEB5", "spanish": "gris ceniza", "french": "gris cendré", "japanese": "hai-iro", "added": "Dec 15" },
+      { "name": "Terracotta", "hex": "#E2725B", "spanish": "terracota", "french": "terre cuite", "japanese": "terakotta", "added": "Dec 16" },
+      { "name": "Aquamarine", "hex": "#7FFFD4", "spanish": "aguamarina", "french": "aigue-marine", "japanese": "akuamarin", "added": "Dec 17" },
+      { "name": "Bottle green", "hex": "#006A4E", "spanish": "verde botella", "french": "vert bouteille", "japanese": "botoru gurin", "added": "Dec 26" }
+    ],
+    "unbankedQueue": [
+      { "name": "Prussian blue", "suggestedHex": "#003153", "status": "unbanked" },
+      { "name": "Jade", "suggestedHex": "#00A86B", "status": "unbanked" },
+      { "name": "Tyrian purple", "suggestedHex": "#66023C", "status": "unbanked" },
+      { "name": "Payne's grey", "suggestedHex": "#536878", "status": "unbanked" },
+      { "name": "Heliotrope", "suggestedHex": "#DF73FF", "status": "unbanked" },
+      { "name": "Saffron", "suggestedHex": "#F4C430", "status": "unbanked" },
+      { "name": "Malachite", "suggestedHex": "#0BDA51", "status": "unbanked" },
+      { "name": "Periwinkle", "suggestedHex": "#CCCCFF", "status": "unbanked" },
+      { "name": "Canary yellow", "suggestedHex": "#FFEF00", "status": "unbanked" },
+      { "name": "Lapis lazuli", "suggestedHex": "#26619C", "status": "unbanked" },
+      { "name": "Garnet", "suggestedHex": "#733635", "status": "unbanked" },
+      { "name": "Cornflower blue", "suggestedHex": "#6495ED", "status": "unbanked" },
+      { "name": "Matcha green", "suggestedHex": "#88B04B", "status": "unbanked" }
+    ]
+  },
+  "archiveDrawer": {
+    "previouslyLoggedWords": [
+      "equanimity", "discern", "introspection", "ruminate", "covet", "articulate",
+      "magnanimous", "galvanize", "ameliorate", "disparage", "deference", "tenacious",
+      "corroborate", "lucid", "deliberate", "equivocate", "pervasive", "resolute",
+      "ubiquitous", "mitigate", "assiduous", "pragmatic", "prudent", "ambivalent",
+      "perspicacious", "reticent", "conciliatory", "circumspect", "exasperate", "cogent",
+      "succinct", "candid", "scrupulous", "acquiesce", "vindicate", "prescient",
+      "ephemeral", "placate", "presumptuous", "contentious"
+    ]
+  }
+}

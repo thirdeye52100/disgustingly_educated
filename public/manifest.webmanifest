@@ -1,0 +1,19 @@
+{
+  "name": "The Daily Reps — Editorial Study Desk",
+  "short_name": "Daily Reps",
+  "description": "Rigorous, high-retention daily study desk across GRC, Route 188 writing, French, full-text literature, accounting & tax, vocabulary, color theory, and Soulaan Fashion School.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F3EB",
+  "theme_color": "#231715",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

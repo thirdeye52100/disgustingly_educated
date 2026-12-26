@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F7F3EB;
+  --bg-surface: #EFE8DA;
+  --bg-elevated: #FBF9F4;
+  --bg-header: #231715;
+  --bg-header-soft: #2F201D;
+  --accent-burgundy: #7D1226;
+  --accent-burgundy-hover: #630D1D;
+  --accent-burgundy-tint: #F5E6E8;
+  --accent-gold: #C59B27;
+  --accent-gold-deep: #8A6A10;
+  --accent-gold-tint: #FAF2D8;
+  --accent-magenta: #B8296B;
+  --accent-magenta-tint: #F9E6EF;
+  --text-primary: #1F1816;
+  --text-muted: #635650;
+  --border-subtle: #DDD3C1;
+  --border-strong: #C2B39B;
+  --ink-success: #1D5B3E;
+  --bg-success: #E5F2EB;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-literary: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+html {
+  color-scheme: light;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  accent-color: var(--accent-burgundy);
+  /* Subtle warm parchment rag paper grain */
+  background-image:
+    radial-gradient(rgba(125, 18, 38, 0.018) 1px, transparent 0),
+    radial-gradient(rgba(35, 23, 21, 0.025) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-literary {
+  font-family: var(--font-literary);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Editorial surfaces & tactile library borders */
+.desk-sheet {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 1px 2px rgba(35, 23, 21, 0.04),
+    0 8px 24px -12px rgba(35, 23, 21, 0.08);
+}
+
+.desk-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.folio-rule {
+  border-color: var(--border-subtle);
+}
+
+/* Accessible single-row pill tablist with scroll-driven edge fades */
+.pill-tablist {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  --fade-size: 2.25rem;
+  scroll-padding-inline: var(--fade-size);
+}
+
+.pill-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll(self inline)) {
+  .pill-tablist {
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation: reveal-fade-start linear both, hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+@keyframes reveal-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes hide-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
+.pill-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.pill-tab[aria-selected="true"] {
+  background-color: var(--bg-elevated);
+  color: var(--accent-burgundy);
+}
+
+/* Non-color active indicator (3px solid bottom bar) per WCAG 1.4.1 */
+.pill-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent-burgundy);
+}
+
+/* Native <dialog> modal & drawer rules per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(24, 16, 14, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+dialog.desk-modal[open] {
+  margin: auto;
+  max-width: min(46rem, calc(100vw - 1.5rem));
+  max-height: calc(100svh - 2rem);
+  width: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  padding: 0;
+  box-shadow: 0 24px 64px rgba(24, 16, 14, 0.34);
+  overflow-y: auto;
+}
+
+dialog.desk-drawer[open] {
+  margin: 0 0 0 auto;
+  width: min(36rem, 94vw);
+  height: 100svh;
+  max-height: 100svh;
+  max-width: none;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  border: 0;
+  border-left: 1px solid var(--border-strong);
+  border-radius: 0;
+  padding: 0;
+  box-shadow: -16px 0 48px rgba(24, 16, 14, 0.28);
+  overflow-y: auto;
+}
+
+/* Semantic <mark> inline text highlights with non-color differentiation */
+mark.hl-gold {
+  background-color: #F6E3A1;
+  color: #1F1816;
+  padding: 0.06em 0.18em;
+  border-radius: 2px;
+  border-bottom: 2px solid #9E7812;
+}
+
+mark.hl-burgundy {
+  background-color: #F2CED5;
+  color: #1F1816;
+  padding: 0.06em 0.18em;
+  border-radius: 2px;
+  border-bottom: 2px double #7D1226;
+}
+
+mark.hl-magenta {
+  background-color: #F7CEE2;
+  color: #1F1816;
+  padding: 0.06em 0.18em;
+  border-radius: 2px;
+  border-bottom: 2px dashed #9D1B58;
+}
+
+/* Dynamic Color Vault swatch foreground readability */
+.swatch-dynamic {
+  background-color: var(--swatch-bg, #231715);
+  color: var(--swatch-fg-fallback, #FFFFFF);
+}
+
+@supports (color: color(from red xyz x y z)) and (opacity: sign(1)) {
+  .swatch-dynamic {
+    --wcag-y-threshold: 0.17913;
+    --y: max(0, sign(var(--wcag-y-threshold) - y));
+    color: color(from var(--swatch-bg) xyz calc(var(--y) * 0.9505) var(--y) calc(var(--y) * 1.089));
+  }
+}
+
+@supports (color: contrast-color(red)) {
+  .swatch-dynamic {
+    color: contrast-color(var(--swatch-bg));
+  }
+}
+
+/* Literary drop-cap for full-text short stories */
+.story-prose p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.35em;
+  line-height: 0.82;
+  padding-right: 0.12em;
+  padding-top: 0.05em;
+  font-weight: 700;
+  color: var(--accent-burgundy);
+}
+
+/* Print Stylesheet: Supports Print Clean & Print with Margin Notes */
+@media print {
+  @page {
+    margin: 0.75in;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    font-size: 11.5pt;
+  }
+
+  .no-print,
+  header.app-header,
+  nav.pill-bar-wrapper,
+  .floating-annotator,
+  dialog {
+    display: none !important;
+  }
+
+  .desk-sheet,
+  .desk-card {
+    background: #FFFFFF !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Print Clean mode: strips highlight backgrounds and hides margin notes */
+  body[data-print-mode="clean"] mark.hl-gold,
+  body[data-print-mode="clean"] mark.hl-burgundy,
+  body[data-print-mode="clean"] mark.hl-magenta {
+    background: transparent !important;
+    border-bottom: none !important;
+    padding: 0 !important;
+  }
+
+  body[data-print-mode="clean"] .print-margin-notes-section {
+    display: none !important;
+  }
+
+  /* Print with Margin Notes mode: keeps clear underlines & prints structured margin notes */
+  body[data-print-mode="notes"] .print-margin-notes-section {
+    display: block !important;
+    break-inside: avoid;
+    border-top: 1.5pt solid #231715;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+  }
+
+  /* Sudoku / Chess printable worksheet support */
+  .printable-sheet {
+    display: block !important;
+    border: 1pt solid #000 !important;
+    padding: 12pt !important;
+  }
+}

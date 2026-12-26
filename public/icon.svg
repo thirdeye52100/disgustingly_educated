@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Daily Reps Seal">
+  <rect width="512" height="512" rx="96" fill="#231715"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" fill="none" stroke="#C59B27" stroke-width="6" stroke-opacity="0.65"/>
+  <circle cx="256" cy="256" r="184" fill="#7D1226" stroke="#C59B27" stroke-width="8"/>
+  <circle cx="256" cy="256" r="164" fill="none" stroke="#F7F3EB" stroke-width="2" stroke-dasharray="6 6" stroke-opacity="0.5"/>
+  <text x="256" y="294" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="148" font-weight="700" fill="#F7F3EB" letter-spacing="-4">DR</text>
+  <line x1="146" y1="336" x2="366" y2="336" stroke="#C59B27" stroke-width="4"/>
+  <text x="256" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#EFE8DA" letter-spacing="6">STUDY DESK</text>
+</svg>
